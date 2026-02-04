@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Performance: Truffleat White Truffle</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #1e293b;
+            --accent-color: #c5a059;
+            --success-color: #10b981;
+            --bg-color: #f8fafc;
+            --card-radius: 16px;
+        }
+        
+        body { 
+            font-family: 'Prompt', sans-serif; 
+            background-color: var(--bg-color); 
+            color: #334155;
+            -webkit-print-color-adjust: exact;
+        }
+
+        .report-paper {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            border-radius: var(--card-radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 50px;
+        }
+
+        /* Branding Header */
+        .brand-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 25px;
+            margin-bottom: 35px;
+        }
+        .client-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: -0.5px;
+        }
+        .report-period {
+            background: #f1f5f9;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Executive Summary Box */
+        .summary-box {
+            background-color: #fefce8;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+        }
+        .summary-title { font-weight: 700; color: #854d0e; margin-bottom: 8px; font-size: 1.1rem; }
+        .summary-text { font-size: 1rem; line-height: 1.6; color: #1e293b; margin: 0; }
+
+        /* HERO Metrics */
+        .hero-section {
+            background: var(--primary-color);
+            color: white;
+            border-radius: var(--card-radius);
+            padding: 35px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+        }
+        .hero-item { text-align: center; }
+        .hero-label { opacity: 0.8; font-size: 0.9rem; font-weight: 300; margin-bottom: 5px; }
+        .hero-value { font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+        .hero-sub { font-size: 0.9rem; color: #fbbf24; font-weight: 500; margin-top: 5px; }
+
+        /* Metric Cards */
+        .metric-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            height: 100%;
+            transition: transform 0.2s;
+        }
+        .metric-card:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+        .metric-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Ad Creative Card */
+        .ad-creative-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.2s;
+        }
+        .ad-creative-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transform: translateY(-5px);
+        }
+        .ad-image-container {
+            height: 350px; 
+            overflow: hidden;
+            background-color: #f1f5f9;
+            position: relative;
+        }
+        .ad-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+        }
+
+        /* Analysis Cards */
+        .analysis-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .analysis-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .analysis-title i { margin-right: 8px; color: var(--accent-color); }
+
+        /* List Design */
+        .data-list-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .data-list-row:hover { background-color: #f8fafc; border-color: #f1f5f9; }
+        
+        .placement-icon {
+            width: 36px; height: 36px;
+            border-radius: 8px;
+            background: #fefce8;
+            color: var(--accent-color);
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+        .placement-info { flex-grow: 1; }
+        .placement-name { font-weight: 600; color: #334155; font-size: 0.9rem; margin-bottom: 2px; }
+        .placement-bar-bg { height: 6px; width: 100%; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
+        .placement-bar-fill { height: 100%; background: var(--accent-color); border-radius: 10px; }
+        .placement-value { min-width: 60px; text-align: right; font-weight: 700; color: #0f172a; }
+
+        /* Province List */
+        .province-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #f1f5f9;
+        }
+        .province-row:last-child { border-bottom: none; margin-bottom: 0; }
+        .province-name { width: 140px; font-weight: 600; color: #334155; font-size: 0.95rem; }
+        .province-bar-container { flex-grow: 1; height: 10px; background-color: #f1f5f9; border-radius: 20px; margin: 0 20px; overflow: hidden; }
+        .province-bar { height: 100%; border-radius: 20px; transition: width 1s ease-out; }
+        .province-value { width: 150px; text-align: right; }
+        .province-count { font-weight: 700; color: #0f172a; }
+        .province-percent { font-size: 0.85rem; color: #94a3b8; margin-left: 6px; }
+
+        /* Next Steps */
+        .next-steps {
+            margin-top: 40px;
+            padding-top: 25px;
+            border-top: 2px dashed #e2e8f0;
+        }
+
+        @media print {
+            body { background: white; }
+            .report-paper { margin: 0; box-shadow: none; padding: 0; max-width: 100%; }
+            .col-md-6, .col-lg-7, .col-lg-5 { width: 100% !important; display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="report-paper">
+    
+    <header class="brand-header">
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 50px; height: 50px; background: #c5a059; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white;">
+                <i class="bi bi-stars fs-4"></i>
+            </div>
+            <div>
+                <div class="client-logo"></div>
+                <div class="text-muted small">Campaign: White truffle blackpage</div>
+            </div>
+        </div>
+        <div class="text-end">
+            <div class="report-period"><i class="bi bi-calendar-event me-2"></i>15 ต.ค. 25 - 15 พ.ย. 25</div>
+        </div>
+    </header>
+
+    <div class="summary-box">
+        <div class="summary-title"><i class="bi bi-graph-up-arrow me-2"></i>บทสรุปประสิทธิภาพแคมเปญ</div>
+        <p class="summary-text">
+            แคมเปญ <strong>White truffle blackpage</strong> เข้าถึงกลุ่มเป้าหมายพรีเมียมได้กว่า <strong>106,900 คน</strong> 
+            สร้างการทักแชทได้สูงถึง 437 ครั้ง และมียอดขายรวม <strong>77,585 บาท</strong> 
+            โดยมีค่า <strong>ROAS อยู่ที่ 1.84 เท่า</strong> ซึ่งแสดงถึงความต้องการสินค้าที่สูงมากในช่วงฤดูกาล แต่ยังมีโอกาสในการเพิ่มอัตราการปิดการขาย (Conversion Rate) ให้สูงขึ้นได้อีก
+        </p>
+    </div>
+
+    <h5 class="fw-bold mb-3 text-secondary">ภาพรวมผลตอบแทน (Financial Overview)</h5>
+    
+    <div class="mb-4 overflow-hidden shadow-sm" style="border-radius: 12px; border: 1px solid #e2e8f0;">
+        <img src="https://i.postimg.cc/jdZ87T3F/Screenshot-2569-02-03-at-7-37-31-PM-copy.webp" 
+             alt="Financial Overview Chart" 
+             class="w-100" 
+             style="height: 130px; object-fit: cover; display: block;">
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-item">
+            <div class="hero-label">งบประมาณที่ใช้ (Spent)</div>
+            <div class="hero-value">฿42,084</div>
+        </div>
+        <div style="width: 1px; height: 60px; background: rgba(255,255,255,0.2);"></div>
+        <div class="hero-item">
+            <div class="hero-label">ยอดขายที่ทำได้ (Revenue)</div>
+            <div class="hero-value">฿77,585</div>
+        </div>
+        <div style="width: 1px; height: 60px; background: rgba(255,255,255,0.2);"></div>
+        <div class="hero-item">
+            <div class="hero-label">ผลตอบแทน (ROAS)</div>
+            <div class="hero-value text-warning">1.84x</div>
+            <div class="hero-sub"><i class="bi bi-check-circle"></i> Healthy</div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-icon bg-primary bg-opacity-10 text-primary"><i class="bi bi-people"></i></div>
+                <h6 class="text-muted">การเข้าถึง (Reach)</h6>
+                <h3 class="fw-bold">106,900</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-icon bg-info bg-opacity-10 text-info"><i class="bi bi-eye"></i></div>
+                <h6 class="text-muted">การมองเห็น (Impressions)</h6>
+                <h3 class="fw-bold">362,296</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-icon bg-warning bg-opacity-10 text-warning"><i class="bi bi-chat-text"></i></div>
+                <h6 class="text-muted">ผลลัพธ์ (Chats)</h6>
+                <h3 class="fw-bold">437</h3>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="metric-card">
+                <div class="metric-icon bg-success bg-opacity-10 text-success"><i class="bi bi-cart-check"></i></div>
+                <h6 class="text-muted">การซื้อ (Purchases)</h6>
+                <h3 class="fw-bold">33</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <div class="d-flex justify-content-between align-items-end mb-3">
+            <h5 class="fw-bold m-0 text-secondary">โฆษณาที่ใช้ (Ad Creative)</h5>
+            <span class="text-muted small">Showing top performing ads</span>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-6">
+                <div class="ad-creative-card">
+                    <div class="ad-image-container">
+                        <img src="https://scontent.fbkk12-1.fna.fbcdn.net/v/t39.30808-6/611285096_1472363811561809_3163959178401896238_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=pn5xDSzTERoQ7kNvwHx39u6&_nc_oc=Adm6uRohIeihq1CRE88YmBhOu8DWVtNZA6Dn4VX-baRBPZ7_8E_qPhlYJl52-iZY-ZdRiD3Du-4vN_n-KeujOep2&_nc_zt=23&_nc_ht=scontent.fbkk12-1.fna&_nc_gid=rnG4hwxCUOz4fqRgZSvSRA&oh=00_Afty8YT-8jjcqDvlgCGS8XJBXxCwLISfY5k_9oRP_YKZRg&oe=6987D655">
+                    </div>
+                    <div class="p-3 text-center">
+                        <h6 class="fw-bold mb-1">Seasonal White Truffle Campaign</h6>
+                        <small class="text-muted">Format: Image Ads</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="fw-bold mb-3 text-secondary">การวิเคราะห์กลุ่มเป้าหมาย (Audience Insights)</h5>
+    
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="analysis-card h-100">
+                <div class="analysis-title"><i class="bi bi-person-lines-fill"></i> ช่วงอายุ (Age Groups) - Results</div>
+                <div style="height: 200px;">
+                    <canvas id="ageChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="analysis-card h-100">
+                <div class="analysis-title"><i class="bi bi-gender-ambiguous"></i> เพศ (Gender) - Results</div>
+                <div style="height: 200px; position: relative; width: 60%; margin: 0 auto;">
+                    <canvas id="genderChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="analysis-card h-100">
+                <div class="analysis-title"><i class="bi bi-phone"></i> อุปกรณ์ที่ใช้ (Devices) - Results</div>
+                <div style="height: 200px; position: relative; width: 60%; margin: 0 auto;">
+                    <canvas id="deviceChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="analysis-card h-100">
+                <div class="analysis-title d-flex justify-content-between">
+                    <span><i class="bi bi-layout-text-window-reverse"></i> ตำแหน่งโฆษณา (Placements)</span>
+                </div>
+                <div id="placementListContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="analysis-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="analysis-title m-0"><i class="bi bi-geo-alt-fill"></i> การมองเห็นแยกตามภูมิภาค (Impressions by Province)</div>
+                    <div class="text-end text-muted small">Total Impressions: <strong>362,296</strong></div>
+                </div>
+                <div id="provinceListContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-1 border-light mb-5" style="border-radius: 16px; overflow: hidden;">
+        <div class="card-header bg-white pt-4 px-4 pb-3">
+            <h5 class="fw-bold m-0 text-secondary"><i class="bi bi-pie-chart-fill me-2"></i>วิเคราะห์ความคุ้มค่า (Financial Analysis)</h5>
+        </div>
+        <div class="card-body p-4">
+            <div class="row g-0 h-100">
+                <div class="col-lg-7 p-4">
+                    <div style="height: 300px;">
+                        <canvas id="roiChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-5 bg-light p-4 rounded-3 d-flex flex-column justify-content-center">
+                    <div class="mb-4 pb-4 border-bottom border-white">
+                         <h6 class="text-muted fw-semibold text-uppercase ls-1 mb-2" style="letter-spacing: 1px; font-size: 0.75rem;">Return on Investment (ROAS)</h6>
+                        <div class="d-flex align-items-start">
+                            <div class="me-3 text-warning mt-1"><i class="bi bi-graph-up-arrow fs-4"></i></div>
+                            <div>
+                                <div class="fs-4 fw-bold text-dark lh-1 mb-1">1.84x</div>
+                                <div class="text-muted small">อยู่ในเกณฑ์ที่ดีสำหรับการหาสูกค้าใหม่ (Acquisition)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h6 class="text-muted small mb-1">Cost per Result (Chat)</h6>
+                        <h3 class="fw-bold mb-3">฿96.30</h3>
+                        <h6 class="text-muted small mb-1">Cost per Purchase</h6>
+                        <h3 class="fw-bold">฿1,275.28</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="next-steps">
+        <h5 class="fw-bold mb-3"><i class="bi bi-clipboard-check me-2 text-primary"></i>ข้อเสนอแนะ (Recommendations)</h5>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item bg-transparent ps-0">
+                <i class="bi bi-chat-dots-fill text-warning me-2"></i> 
+                <strong>Conversion Focus:</strong> มีลูกค้าทักแชทสูงถึง 437 คน แต่ปิดการขายได้ 33 คน (Conversion ~7.5%) แนะนำให้ทบทวนสคริปต์การขาย (Sale Script) หรือจัดโปรโมชั่นเร่งด่วนเพื่อปิดการขายให้ไวขึ้น
+            </li>
+            <li class="list-group-item bg-transparent ps-0">
+                <i class="bi bi-people-fill text-primary me-2"></i> 
+                <strong>Retargeting:</strong> ควรสร้าง Custom Audience จากคนที่ "ส่งข้อความ" แต่ยังไม่ซื้อ แล้วยิงโฆษณาซ้ำ (Retargeting) ด้วยโปรโมชั่นพิเศษ
+            </li>
+        </ul>
+    </div>
+
+    <div class="text-center mt-5 text-muted" style="font-size: 0.8rem;">
+        ข้อมูลจากระบบ Facebook Ads Manager | Exported: 2025-11-15
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+<script>
+    Chart.register(ChartDataLabels);
+    Chart.defaults.font.family = "'Prompt', sans-serif";
+    Chart.defaults.color = "#64748b";
+
+    // ROI Chart
+    new Chart(document.getElementById('roiChart'), {
+        type: 'bar',
+        data: {
+            labels: ['งบโฆษณา', 'ยอดขาย'],
+            datasets: [{
+                label: 'จำนวนเงิน (THB)',
+                data: [42084, 77585],
+                backgroundColor: ['#334155', '#c5a059'],
+                borderRadius: 6,
+                barPercentage: 0.5,
+                datalabels: { display: false }
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { borderDash: [3, 3], color: '#e2e8f0' }, ticks: { callback: function(value) { return '฿' + (value/1000).toFixed(0) + 'k'; } } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // Age Chart
+    new Chart(document.getElementById('ageChart'), {
+        type: 'bar',
+        data: {
+            labels: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],
+            datasets: [{
+                data: [20, 85, 130, 110, 60, 32],
+                backgroundColor: 'rgba(197, 160, 89, 0.8)',
+                borderRadius: 4,
+                datalabels: { display: false }
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false } } } }
+    });
+
+    // Gender Chart
+    new Chart(document.getElementById('genderChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['หญิง', 'ชาย'],
+            datasets: [{
+                data: [284, 153],
+                backgroundColor: ['#f472b6', '#60a5fa'],
+                borderWidth: 0,
+                datalabels: { color: 'white', font: { weight: 'bold' } }
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // Device Chart
+    new Chart(document.getElementById('deviceChart'), {
+        type: 'pie',
+        data: {
+            labels: ['iPhone', 'Android', 'Others'],
+            datasets: [{
+                data: [310, 112, 15],
+                backgroundColor: ['#1e293b', '#10b981', '#cbd5e1'],
+                borderWidth: 0,
+                datalabels: { color: 'white' }
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+    });
+
+    // Placements
+    const placementData = [
+        { name: "Facebook Feed", value: 280, icon: "bi-facebook" },
+        { name: "Instagram Stories", value: 85, icon: "bi-instagram" },
+        { name: "FB/IG Reels", value: 72, icon: "bi-play-btn" }
+    ];
+    let pnl = '';
+    const maxPlacement = 280;
+    placementData.forEach(item => {
+        let percent = (item.value / maxPlacement) * 100;
+        pnl += `
+            <div class="data-list-row">
+                <div class="placement-icon"><i class="bi ${item.icon}"></i></div>
+                <div class="placement-info">
+                    <div class="placement-name">${item.name}</div>
+                    <div class="placement-bar-bg">
+                        <div class="placement-bar-fill" style="width: ${percent}%"></div>
+                    </div>
+                </div>
+                <div class="placement-value">${item.value}</div>
+            </div>`;
+    });
+    document.getElementById('placementListContainer').innerHTML = pnl;
+
+    // Provinces
+    const provinceData = [
+        { name: "Bangkok", value: 326066, percent: 90, color: "#1e293b" },
+        { name: "Nonthaburi", value: 14492, percent: 4, color: "#64748b" },
+        { name: "Samut Prakan", value: 10868, percent: 3, color: "#94a3b8" },
+        { name: "Pathum Thani", value: 7245, percent: 2, color: "#cbd5e1" }
+    ];
+    let prvHtml = '';
+    provinceData.forEach(item => {
+        let barWidth = item.percent < 1 ? 1 : item.percent;
+        prvHtml += `
+            <div class="province-row">
+                <div class="province-name text-truncate">${item.name}</div>
+                <div class="province-bar-container">
+                    <div class="province-bar" style="width: ${barWidth}%; background-color: ${item.color}"></div>
+                </div>
+                <div class="province-value">
+                    <span class="province-count">${item.value.toLocaleString()}</span>
+                    <span class="province-percent">(${item.percent}%)</span>
+                </div>
+            </div>`;
+    });
+    document.getElementById('provinceListContainer').innerHTML = prvHtml;
+
+</script>
+</body>
+</html>
